@@ -1,0 +1,19 @@
+<div class="card mb-3">
+<div class="card-body d-flex gap-2 align-items-center">
+<a
+class="me-auto"
+[class.text-decoration-line-through]="task().done"
+[routerLink]="['/tasks', task().id]"
+>
+{{ task().title }}
+</a>
+<button class="btn btn-sm btn-success" (click)="toggle()">
+@if (task().done) {
+Undo
+} @else {
+Done
+}
+</button>
+<button class="btn btn-sm btn-outline-danger" (click)="remove()">Delete</button>
+</div>
+</div>

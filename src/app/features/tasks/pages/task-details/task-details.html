@@ -1,0 +1,12 @@
+@if (task(); as t) {
+<h2>{{ t.title }}</h2>
+<p>{{ t.note }}</p>
+@if (t.done) {
+<p class="text-success">Done</p>
+} @else {
+<p class="text-danger">Not done yet</p>
+}
+} @else {
+<h2>There is no task number {{ id() }}</h2>
+}
+<a routerLink="/tasks">Back to my tasks</a>

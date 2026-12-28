@@ -1,0 +1,13 @@
+<h2>Tasks</h2>
+<p class="text-muted">
+{{ taskService.doneCount() }} of {{ taskService.tasks().length }} done
+</p>
+@for (task of taskService.tasks(); track task.id) {
+<app-task-card
+[task]="task"
+(removed)="taskService.remove($event)"
+(toggled)="taskService.toggle($event)"
+/>
+} @empty {
+<p>No tasks. Enjoy your day!</p>
+}

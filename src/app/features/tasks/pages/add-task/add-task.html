@@ -1,0 +1,13 @@
+<h2>Add a task</h2>
+<label class="form-label" for="title">What do you want to do?</label>
+<input class="form-control mb-3" id="title" [(ngModel)]="title" />
+<label class="form-label" for="note">A note</label>
+<input class="form-control mb-3" id="note" [(ngModel)]="note" />
+<button class="btn btn-primary" [disabled]="title().trim() === ''" (click)="save()">
+Save
+</button>
+@if (savedTitle() !== '') {
+<p class="alert alert-success mt-3">
+Saved: {{ savedTitle() }}. <a routerLink="/tasks">See my tasks</a>
+</p>
+}
